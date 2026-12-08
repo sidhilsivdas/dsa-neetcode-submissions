@@ -1,0 +1,23 @@
+class Solution {
+    /**
+     * @param {string} s
+     * @return {number}
+     * abcabcbb
+     * bbbbb
+     */
+    lengthOfLongestSubstring(s: string): number {
+        let res = 0;
+        let n = s.length;
+        let mp = new Map<string, number>();
+        let l = 0;
+        for(let r=0; r < n; r++){
+            if(mp.has(s[r])){
+                l = Math.max(mp.get(s[r])! + 1, l);
+            }
+            mp.set(s[r], r);
+            res = Math.max(res, r - l + 1);
+            //console.log(r, l, res);
+        }
+        return res;
+    }
+}
